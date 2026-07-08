@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FFF",
+    "FTF",
+    "FFF"
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:totem_of_undying"
+    },
+    "F": {
+      "item": "minecraft:white_bed"
+    }
+  },
+  "result": {
+    "id": "moretotem:totem_of_homecoming",
+    "count": 1
+  }
+}

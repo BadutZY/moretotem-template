@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " F ",
+    "FTF",
+    " F "
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:totem_of_undying"
+    },
+    "F": {
+      "item": "minecraft:trident"
+    }
+  },
+  "result": {
+    "id": "moretotem:totem_of_breathing",
+    "count": 1
+  }
+}
