@@ -1,0 +1,34 @@
+{
+	"schemaVersion": 1,
+	"id": "moretotem",
+	"version": "${version}",
+	"name": "More Totem",
+	"description": "Add more a bunch of totem.",
+	"authors": [
+		"BadutZY"
+	],
+	"contact": {
+		"homepage": "https://modrinth.com/user/BadutZY"
+	},
+	"license": "MIT",
+	"icon": "assets/moretotem/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.example.moretotem.MoreTotem"
+		]
+	},
+	"mixins": [
+		"moretotem.mixins.json"
+	],
+	"depends": {
+		"fabricloader": "*",
+		"minecraft": "~1.21.2",
+		"java": ">=21",
+		"fabric-api": "*",
+		"cloth-config": "*"
+	},
+	"suggests": {
+		"modmenu": "*"
+	}
+}
