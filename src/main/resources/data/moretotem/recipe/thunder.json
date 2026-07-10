@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FFF",
+    "FTF",
+    "FFF"
+  ],
+  "key": {
+    "T": "minecraft:totem_of_undying",
+    "F": "minecraft:wind_charge"
+  },
+  "result": {
+    "id": "moretotem:totem_of_thunder",
+    "count": 1
+  }
+}

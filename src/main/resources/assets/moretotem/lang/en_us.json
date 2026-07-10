@@ -1,0 +1,19 @@
+{
+  "item.moretotem.totem_of_triple_life": "§eTotem of Triple Life",
+  "item.moretotem.totem_of_quintuple_life": "§eTotem of Quintuple Life",
+  "item.moretotem.totem_of_fire": "§cTotem of Fire",
+  "item.moretotem.totem_of_resistance": "§8Totem of Resistance",
+  "item.moretotem.totem_of_explosion": "§4Totem of Explosion",
+  "item.moretotem.totem_of_thunder": "§1Totem of Thunder",
+  "item.moretotem.totem_of_shockwave": "§9Totem of Shockwave",
+  "item.moretotem.totem_of_homecoming": "§bTotem of Homecoming",
+  "item.moretotem.totem_of_void": "§5Totem of the Void",
+  "item.moretotem.totem_of_keep": "§6Totem of Keep",
+  "item.moretotem.totem_of_regen": "§4Totem of Regen",
+  "item.moretotem.totem_of_breathing": "§bTotem of Breathing",
+  "item.moretotem.totem_of_freeze": "§bTotem of Freeze",
+  "item.moretotem.totem_of_immunity": "§dTotem of Immunity",
+  "item.moretotem.totem_of_ender": "§5Totem of Ender",
+
+  "itemgroup.moretotem.more_totem_group": "More Totem"
+}
