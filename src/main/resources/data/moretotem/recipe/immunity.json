@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FBF",
+    "STS",
+    "RGR"
+  ],
+  "key": {
+    "T": "minecraft:totem_of_undying",
+    "F": "minecraft:sugar",
+    "B": "minecraft:glass_bottle",
+    "S": "minecraft:glowstone_dust",
+    "R": "minecraft:redstone",
+    "G": "minecraft:gunpowder"
+  },
+  "result": {
+    "id": "moretotem:totem_of_immunity",
+    "count": 1
+  }
+}
