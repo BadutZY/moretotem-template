@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " T ",
+    "T T"
+  ],
+  "key": {
+    "T": "minecraft:totem_of_undying"
+  },
+  "result": {
+    "id": "moretotem:totem_of_triple_life",
+    "count": 1
+  }
+}
