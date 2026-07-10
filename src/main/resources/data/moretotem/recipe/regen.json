@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " F ",
+    "FTF",
+    " F "
+  ],
+  "key": {
+    "T": "minecraft:totem_of_undying",
+    "F": "minecraft:golden_apple"
+  },
+  "result": {
+    "id": "moretotem:totem_of_regen",
+    "count": 1
+  }
+}
