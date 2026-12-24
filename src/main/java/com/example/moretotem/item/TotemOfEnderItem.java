@@ -1,9 +1,10 @@
 package com.example.moretotem.item;
 
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
+import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.network.chat.Component;
+import net.minecraft.ChatFormatting;
 
 import java.util.List;
 
@@ -17,8 +18,8 @@ import java.util.List;
  */
 public class TotemOfEnderItem extends Item {
 
-    public TotemOfEnderItem(Settings settings) {
-        super(settings);
+    public TotemOfEnderItem(Properties properties) {
+        super(properties);
     }
 
     /**
@@ -31,14 +32,17 @@ public class TotemOfEnderItem extends Item {
     /**
      * Add tooltip explaining the totem effect
      */
-    @Override
-    public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, net.minecraft.item.tooltip.TooltipType type) {
-        super.appendTooltip(stack, context, tooltip, type);
 
-        tooltip.add(Text.literal(""));
-        tooltip.add(Text.literal("Totem of Ender")
-                .formatted(Formatting.DARK_PURPLE, Formatting.BOLD));
-        tooltip.add(Text.literal("Calms nearby angry Endermen on pop")
-                .formatted(Formatting.GRAY));
+    public static void registerTooltip() {
+        ItemTooltipCallback.EVENT.register((stack, tooltipContext, tooltipType, lines) -> {
+            if (!isTotemOfEnder(stack)) {
+                return;
+            }
+            lines.add(Component.literal(""));
+            lines.add(Component.literal("Totem of Ender")
+                    .withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD));
+            lines.add(Component.literal("Calms nearby angry Endermen on pop")
+                    .withStyle(ChatFormatting.GRAY));
+        });
     }
 }

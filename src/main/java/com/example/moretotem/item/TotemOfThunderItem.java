@@ -1,9 +1,10 @@
 package com.example.moretotem.item;
 
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
+import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.network.chat.Component;
+import net.minecraft.ChatFormatting;
 
 import java.util.List;
 
@@ -16,8 +17,8 @@ import java.util.List;
  */
 public class TotemOfThunderItem extends Item {
 
-    public TotemOfThunderItem(Settings settings) {
-        super(settings);
+    public TotemOfThunderItem(Properties properties) {
+        super(properties);
     }
 
     /**
@@ -30,16 +31,18 @@ public class TotemOfThunderItem extends Item {
     /**
      * Add tooltip explaining the totem effect
      */
-    @Override
-    public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, net.minecraft.item.tooltip.TooltipType type) {
-        super.appendTooltip(stack, context, tooltip, type);
-
-        tooltip.add(Text.literal(""));
-        tooltip.add(Text.literal("Totem of Thunder")
-                .formatted(Formatting.DARK_BLUE, Formatting.BOLD));
-        tooltip.add(Text.literal("Strikes nearby mobs with lightning")
-                .formatted(Formatting.GRAY));
-        tooltip.add(Text.literal("Strikes 3 random bolts if no mobs are near")
-                .formatted(Formatting.GRAY));
+    public static void registerTooltip() {
+        ItemTooltipCallback.EVENT.register((stack, tooltipContext, tooltipType, lines) -> {
+            if (!isTotemOfThunder(stack)) {
+                return;
+            }
+            lines.add(Component.literal(""));
+            lines.add(Component.literal("Totem of Thunder")
+                    .withStyle(ChatFormatting.DARK_BLUE, ChatFormatting.BOLD));
+            lines.add(Component.literal("Strikes nearby mobs with lightning")
+                    .withStyle(ChatFormatting.GRAY));
+            lines.add(Component.literal("Strikes 3 random bolts if no mobs are near")
+                    .withStyle(ChatFormatting.GRAY));
+        });
     }
 }

@@ -6,9 +6,7 @@
     "T T"
   ],
   "key": {
-    "T": {
-      "item": "minecraft:totem_of_undying"
-    }
+    "T": "minecraft:totem_of_undying"
   },
   "result": {
     "id": "moretotem:totem_of_triple_life",

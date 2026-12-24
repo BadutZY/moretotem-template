@@ -7,12 +7,8 @@
     " F "
   ],
   "key": {
-    "T": {
-      "item": "minecraft:totem_of_undying"
-    },
-    "F": {
-      "item": "minecraft:ender_chest"
-    }
+    "T": "minecraft:totem_of_undying",
+    "F": "minecraft:ender_chest"
   },
   "result": {
     "id": "moretotem:totem_of_keep",
