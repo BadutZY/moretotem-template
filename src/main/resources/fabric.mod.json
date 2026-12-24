@@ -16,16 +16,24 @@
 	"entrypoints": {
 		"main": [
 			"com.example.moretotem.MoreTotem"
+		],
+		"client": [
+			"com.example.moretotem.MoreTotemClient"
 		]
 	},
 	"mixins": [
-		"moretotem.mixins.json"
+		"moretotem.mixins.json",
+		{
+			"config": "moretotem.client.mixins.json",
+			"environment": "client"
+		}
 	],
 	"depends": {
-		"fabricloader": "*",
-		"minecraft": "~1.21",
-		"java": ">=21",
-		"fabric-api": "*"
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*",
+		"cloth-config": "*"
 	},
 	"suggests": {
 		"modmenu": "*"
