@@ -7,12 +7,8 @@
     " F "
   ],
   "key": {
-    "T": {
-      "item": "minecraft:totem_of_undying"
-    },
-    "F": {
-      "item": "minecraft:golden_apple"
-    }
+    "T": "minecraft:totem_of_undying",
+    "F": "minecraft:golden_apple"
   },
   "result": {
     "id": "moretotem:totem_of_regen",

@@ -1,9 +1,10 @@
 package com.example.moretotem.item;
 
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
+import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.network.chat.Component;
+import net.minecraft.ChatFormatting;
 
 import java.util.List;
 
@@ -16,8 +17,8 @@ import java.util.List;
  */
 public class TotemOfExplosionItem extends Item {
 
-    public TotemOfExplosionItem(Settings settings) {
-        super(settings);
+    public TotemOfExplosionItem(Properties properties) {
+        super(properties);
     }
 
     /**
@@ -30,14 +31,17 @@ public class TotemOfExplosionItem extends Item {
     /**
      * Add tooltip explaining the totem effect
      */
-    @Override
-    public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, net.minecraft.item.tooltip.TooltipType type) {
-        super.appendTooltip(stack, context, tooltip, type);
 
-        tooltip.add(Text.literal(""));
-        tooltip.add(Text.literal("Totem of Explosion")
-                .formatted(Formatting.DARK_RED, Formatting.BOLD));
-        tooltip.add(Text.literal("Triggers a TNT-like explosion around you")
-                .formatted(Formatting.GRAY));
+    public static void registerTooltip() {
+        ItemTooltipCallback.EVENT.register((stack, tooltipContext, tooltipType, lines) -> {
+            if (!isTotemOfExplosion(stack)) {
+                return;
+            }
+            lines.add(Component.literal(""));
+            lines.add(Component.literal("Totem of Explosion")
+                    .withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));
+            lines.add(Component.literal("Triggers a TNT-like explosion around you")
+                    .withStyle(ChatFormatting.GRAY));
+        });
     }
 }

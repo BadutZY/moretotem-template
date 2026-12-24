@@ -1,9 +1,10 @@
 package com.example.moretotem.item;
 
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
+import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.network.chat.Component;
+import net.minecraft.ChatFormatting;
 
 import java.util.List;
 
@@ -19,8 +20,8 @@ import java.util.List;
  */
 public class TotemOfHomecomingItem extends Item {
 
-    public TotemOfHomecomingItem(Settings settings) {
-        super(settings);
+    public TotemOfHomecomingItem(Properties properties) {
+        super(properties);
     }
 
     /**
@@ -33,14 +34,16 @@ public class TotemOfHomecomingItem extends Item {
     /**
      * Tooltip penjelasan cara kerja Totem of Homecoming
      */
-    @Override
-    public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, net.minecraft.item.tooltip.TooltipType type) {
-        super.appendTooltip(stack, context, tooltip, type);
-
-        tooltip.add(Text.literal(""));
-        tooltip.add(Text.literal("Totem of Homecoming")
-                .formatted(Formatting.AQUA, Formatting.BOLD));
-        tooltip.add(Text.literal("Teleport to the last spawn point")
-                .formatted(Formatting.GRAY));
+    public static void registerTooltip() {
+        ItemTooltipCallback.EVENT.register((stack, tooltipContext, tooltipType, lines) -> {
+            if (!isTotemOfHomecoming(stack)) {
+                return;
+            }
+            lines.add(Component.literal(""));
+            lines.add(Component.literal("Totem of Homecoming")
+                    .withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD));
+            lines.add(Component.literal("Teleport to the last spawn point")
+                    .withStyle(ChatFormatting.GRAY));
+        });
     }
 }
