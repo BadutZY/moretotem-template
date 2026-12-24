@@ -7,12 +7,8 @@
     "FFF"
   ],
   "key": {
-    "T": {
-      "item": "minecraft:totem_of_undying"
-    },
-    "F": {
-      "item": "minecraft:obsidian"
-    }
+    "T": "minecraft:totem_of_undying",
+    "F": "minecraft:obsidian"
   },
   "result": {
     "id": "moretotem:totem_of_resistance",

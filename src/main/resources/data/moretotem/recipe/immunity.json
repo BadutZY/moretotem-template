@@ -7,24 +7,12 @@
     "RGR"
   ],
   "key": {
-    "T": {
-      "item": "minecraft:totem_of_undying"
-    },
-    "F": {
-      "item": "minecraft:sugar"
-    },
-    "B": {
-      "item": "minecraft:glass_bottle"
-    },
-    "S": {
-      "item": "minecraft:glowstone_dust"
-    },
-    "R": {
-      "item": "minecraft:redstone"
-    },
-    "G": {
-      "item": "minecraft:gunpowder"
-    }
+    "T": "minecraft:totem_of_undying",
+    "F": "minecraft:sugar",
+    "B": "minecraft:glass_bottle",
+    "S": "minecraft:glowstone_dust",
+    "R": "minecraft:redstone",
+    "G": "minecraft:gunpowder"
   },
   "result": {
     "id": "moretotem:totem_of_immunity",

@@ -1,21 +1,35 @@
 package com.example.moretotem.item;
 
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
-
-import java.util.List;
+import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.network.chat.Component;
+import net.minecraft.ChatFormatting;
 
 /**
  * Totem of Breathing - Single use totem.
  * Ketika totem pop (menyelamatkan pemain dari kematian), pemain
  * mendapatkan efek Water Breathing selama 1 menit 30 detik.
+ *
+ * Catatan (1.21.5+): Item#appendTooltip sudah dihapus dari kelas Item,
+ * jadi tooltip didaftarkan lewat ItemTooltipCallback (Fabric API, package
+ * net.fabricmc.fabric.api.client.item.v1) di method registerTooltip() di bawah.
+ *
+ * PENTING: ItemTooltipCallback adalah class CLIENT-ONLY. Panggil
+ * TotemOfBreathingItem.registerTooltip() dari kelas yang implements
+ * ClientModInitializer, BUKAN dari ModInitializer biasa, contoh:
+ *
+ * public class MoreTotemClient implements ClientModInitializer {
+ *     @Override
+ *     public void onInitializeClient() {
+ *         TotemOfBreathingItem.registerTooltip();
+ *     }
+ * }
  */
 public class TotemOfBreathingItem extends Item {
 
-    public TotemOfBreathingItem(Settings settings) {
-        super(settings);
+    public TotemOfBreathingItem(Properties properties) {
+        super(properties);
     }
 
     /**
@@ -26,16 +40,19 @@ public class TotemOfBreathingItem extends Item {
     }
 
     /**
-     * Add tooltip explaining the totem effect
+     * Daftarkan tooltip custom untuk totem ini.
+     * Panggil sekali saja di onInitializeClient() dari ClientModInitializer.
      */
-    @Override
-    public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, net.minecraft.item.tooltip.TooltipType type) {
-        super.appendTooltip(stack, context, tooltip, type);
-
-        tooltip.add(Text.literal(""));
-        tooltip.add(Text.literal("Totem of Breathing")
-                .formatted(Formatting.AQUA, Formatting.BOLD));
-        tooltip.add(Text.literal("Grants Water Breathing for 1m 30s")
-                .formatted(Formatting.GRAY));
+    public static void registerTooltip() {
+        ItemTooltipCallback.EVENT.register((stack, tooltipContext, tooltipType, lines) -> {
+            if (!isTotemOfBreathing(stack)) {
+                return;
+            }
+            lines.add(Component.literal(""));
+            lines.add(Component.literal("Totem of Breathing")
+                    .withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD));
+            lines.add(Component.literal("Grants Water Breathing for 1m 30s")
+                    .withStyle(ChatFormatting.GRAY));
+        });
     }
 }
