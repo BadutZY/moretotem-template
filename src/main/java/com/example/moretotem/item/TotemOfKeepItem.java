@@ -1,9 +1,10 @@
 package com.example.moretotem.item;
 
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
+import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.network.chat.Component;
+import net.minecraft.ChatFormatting;
 
 import java.util.List;
 
@@ -21,8 +22,8 @@ import java.util.List;
  */
 public class TotemOfKeepItem extends Item {
 
-    public TotemOfKeepItem(Settings settings) {
-        super(settings);
+    public TotemOfKeepItem(Properties properties) {
+        super(properties);
     }
 
     /**
@@ -35,18 +36,20 @@ public class TotemOfKeepItem extends Item {
     /**
      * Tooltip penjelasan cara kerja Totem of Keep
      */
-    @Override
-    public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, net.minecraft.item.tooltip.TooltipType type) {
-        super.appendTooltip(stack, context, tooltip, type);
-
-        tooltip.add(Text.literal(""));
-        tooltip.add(Text.literal("Totem of Keep")
-                .formatted(Formatting.GOLD, Formatting.BOLD));
-        tooltip.add(Text.literal("When the Totem pop,")
-                .formatted(Formatting.GRAY));
-        tooltip.add(Text.literal("it activates Keep Inventory for the next death,")
-                .formatted(Formatting.GRAY));
-        tooltip.add(Text.literal("after that, it returns to normal.")
-                .formatted(Formatting.GRAY));
+    public static void registerTooltip() {
+        ItemTooltipCallback.EVENT.register((stack, tooltipContext, tooltipType, lines) -> {
+            if (!isTotemOfKeep(stack)) {
+                return;
+            }
+            lines.add(Component.literal(""));
+            lines.add(Component.literal("Totem of Keep")
+                    .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+            lines.add(Component.literal("When the Totem pop,")
+                    .withStyle(ChatFormatting.GRAY));
+            lines.add(Component.literal("it activates Keep Inventory for the next death,")
+                    .withStyle(ChatFormatting.GRAY));
+            lines.add(Component.literal("after that, it returns to normal.")
+                    .withStyle(ChatFormatting.GRAY));
+        });
     }
 }

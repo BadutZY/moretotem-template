@@ -1,9 +1,10 @@
 package com.example.moretotem.item;
 
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
+import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.network.chat.Component;
+import net.minecraft.ChatFormatting;
 
 import java.util.List;
 
@@ -16,8 +17,8 @@ import java.util.List;
  */
 public class TotemOfFreezeItem extends Item {
 
-    public TotemOfFreezeItem(Settings settings) {
-        super(settings);
+    public TotemOfFreezeItem(Properties properties) {
+        super(properties);
     }
 
     /**
@@ -30,16 +31,18 @@ public class TotemOfFreezeItem extends Item {
     /**
      * Add tooltip explaining the totem effect
      */
-    @Override
-    public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, net.minecraft.item.tooltip.TooltipType type) {
-        super.appendTooltip(stack, context, tooltip, type);
-
-        tooltip.add(Text.literal(""));
-        tooltip.add(Text.literal("Totem of Freeze")
-                .formatted(Formatting.DARK_AQUA, Formatting.BOLD));
-        tooltip.add(Text.literal("Freezes nearby mobs (5 block radius)")
-                .formatted(Formatting.GRAY));
-        tooltip.add(Text.literal("solid for 10 seconds")
-                .formatted(Formatting.GRAY));
+    public static void registerTooltip() {
+        ItemTooltipCallback.EVENT.register((stack, tooltipContext, tooltipType, lines) -> {
+            if (!isTotemOfFreeze(stack)) {
+                return;
+            }
+            lines.add(Component.literal(""));
+            lines.add(Component.literal("Totem of Freeze")
+                    .withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.BOLD));
+            lines.add(Component.literal("Freezes nearby mobs (5 block radius)")
+                    .withStyle(ChatFormatting.GRAY));
+            lines.add(Component.literal("solid for 10 seconds")
+                    .withStyle(ChatFormatting.GRAY));
+        });
     }
 }

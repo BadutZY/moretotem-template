@@ -1,14 +1,14 @@
 package com.example.moretotem.item;
 
 import com.example.moretotem.MoreTotem;
-import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
-import net.minecraft.item.ItemGroup;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.text.Text;
-import net.minecraft.util.Identifier;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 public class ModItemGroups {
 
@@ -16,28 +16,28 @@ public class ModItemGroups {
     // MORE TOTEM GROUP (semua variant totem)
     // Icon: Totem of Triple Life
     // ============================================
-    public static final ItemGroup MORE_TOTEM_GROUP = Registry.register(Registries.ITEM_GROUP,
-            Identifier.of(MoreTotem.MOD_ID, "more_totem_group"),
-            FabricItemGroup.builder()
+    public static final CreativeModeTab MORE_TOTEM_GROUP = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB,
+            Identifier.fromNamespaceAndPath(MoreTotem.MOD_ID, "more_totem_group"),
+            FabricCreativeModeTab.builder()
                     .icon(() -> new ItemStack(Items.TOTEM_OF_UNDYING))
-                    .displayName(Text.translatable("itemgroup.moretotem.more_totem_group"))
-                    .entries((displayContext, entries) -> {
-                        entries.add(Items.TOTEM_OF_UNDYING);
-                        entries.add(ModItems.TOTEM_OF_TRIPLE_LIFE);
-                        entries.add(ModItems.TOTEM_OF_QUINTUPLE_LIFE);
-                        entries.add(ModItems.TOTEM_OF_FIRE);
-                        entries.add(ModItems.TOTEM_OF_RESISTANCE);
-                        entries.add(ModItems.TOTEM_OF_REGEN);
-                        entries.add(ModItems.TOTEM_OF_BREATHING);
-                        entries.add(ModItems.TOTEM_OF_EXPLOSION);
-                        entries.add(ModItems.TOTEM_OF_THUNDER);
-                        entries.add(ModItems.TOTEM_OF_SHOCKWAVE);
-                        entries.add(ModItems.TOTEM_OF_HOMECOMING);
-                        entries.add(ModItems.TOTEM_OF_VOID);
-                        entries.add(ModItems.TOTEM_OF_KEEP);
-                        entries.add(ModItems.TOTEM_OF_FREEZE);
-                        entries.add(ModItems.TOTEM_OF_IMMUNITY);
-                        entries.add(ModItems.TOTEM_OF_ENDER);
+                    .title(Component.translatable("itemgroup.moretotem.more_totem_group"))
+                    .displayItems((parameters, entries) -> {
+                        entries.accept(Items.TOTEM_OF_UNDYING);
+                        entries.accept(ModItems.TOTEM_OF_TRIPLE_LIFE);
+                        entries.accept(ModItems.TOTEM_OF_QUINTUPLE_LIFE);
+                        entries.accept(ModItems.TOTEM_OF_FIRE);
+                        entries.accept(ModItems.TOTEM_OF_RESISTANCE);
+                        entries.accept(ModItems.TOTEM_OF_REGEN);
+                        entries.accept(ModItems.TOTEM_OF_BREATHING);
+                        entries.accept(ModItems.TOTEM_OF_EXPLOSION);
+                        entries.accept(ModItems.TOTEM_OF_THUNDER);
+                        entries.accept(ModItems.TOTEM_OF_SHOCKWAVE);
+                        entries.accept(ModItems.TOTEM_OF_HOMECOMING);
+                        entries.accept(ModItems.TOTEM_OF_VOID);
+                        entries.accept(ModItems.TOTEM_OF_KEEP);
+                        entries.accept(ModItems.TOTEM_OF_FREEZE);
+                        entries.accept(ModItems.TOTEM_OF_IMMUNITY);
+                        entries.accept(ModItems.TOTEM_OF_ENDER);
                     })
                     .build());
 
